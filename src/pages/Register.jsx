@@ -19,7 +19,6 @@ function Register() {
     }
 
     setError("");
-    // Register functionality will be added later.
   };
 
   return (
@@ -36,70 +35,25 @@ function Register() {
             <label htmlFor="username"></label>
 
             <div className="input-with-icon">
-              <img
-                src="/images/profile-avatar.png"
-                alt=""
-                className="input-icon"
-              />
-
-              <input
-                type="text"
-                id="username"
-                name="username"
-                placeholder="username"
-                autoComplete="username"
-                required
-              />
+              <img src="/images/profile-avatar.png" alt="" className="input-icon"/>
+              <input type="text" id="username" name="username" placeholder="username" autoComplete="username" required/>
             </div>
-
           </div>
 
           <div className="input-group">
             <label htmlFor="email"></label>
 
-
-
             <div className="input-with-icon">
-              <img
-                src="/images/mail.png"
-                alt=""
-                className="input-icon"
-              />
-
-
-              <input
-                type="email"
-                id="email"
-                name="email"
-                placeholder="email"
-                autoComplete="email"
-                required
-              />
+              <img src="/images/mail.png" alt="" className="input-icon" />
+              <input type="email" id="email" name="email" placeholder="email" autoComplete="email" required/> 
             </div>
           </div>
-
-
 
           <div className="input-group">
             <div className="input-with-icon">
               <img src="/images/lock2.png" alt="" className="input-icon" />
-
-              <input
-                type={showPassword ? "text" : "password"}
-                id="password"
-                name="password"
-                placeholder="password"
-                autoComplete="new-password"
-                minLength={6}
-                required
-              />
-
-              <button
-                type="button"
-                className="password-toggle"
-                onClick={() => setShowPassword(!showPassword)}
-                aria-label={showPassword ? "Hide password" : "Show password"}
-              >
+              <input type={showPassword ? "text" : "password"} id="password" name="password" placeholder="password" autoComplete="new-password" minLength={6} required />
+              <button type="button" className="password-toggle" onClick={() => setShowPassword(!showPassword)} aria-label={showPassword ? "Hide password" : "Show password"} >
                 <img src={showPassword ? "/images/eye.png" : "/images/visible.png"} alt="" />
               </button>
             </div>
@@ -109,22 +63,8 @@ function Register() {
           <div className="input-group">
             <div className="input-with-icon">
               <img src="/images/lock2.png" alt="" className="input-icon" />
-
-              <input
-                type={showConfirm ? "text" : "password"}
-                id="confirmPassword"
-                name="confirmPassword"
-                placeholder="confirm password"
-                autoComplete="new-password"
-                required
-              />
-
-              <button
-                type="button"
-                className="password-toggle"
-                onClick={() => setShowConfirm(!showConfirm)}
-                aria-label={showConfirm ? "Hide password" : "Show password"}
-              >
+              <input type={showConfirm ? "text" : "password"} id="confirmPassword" name="confirmPassword" placeholder="confirm password" autoComplete="new-password" required />
+              <button type="button" className="password-toggle" onClick={() => setShowConfirm(!showConfirm)} aria-label={showConfirm ? "Hide password" : "Show password"}>
                 <img src={showConfirm ? "/images/eye.png" : "/images/visible.png"} alt="" />
               </button>
             </div>
@@ -136,7 +76,6 @@ function Register() {
             CREATE ACCOUNT
           </button>
         </form>
-
 
         <a href="/" className="back-link">
           BACK TO MAIN MENU

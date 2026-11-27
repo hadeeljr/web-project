@@ -11,25 +11,16 @@
 .home-page {
   min-height: 100vh;
   width: 100%;
-
-  background-image:
-    linear-gradient(rgba(8, 0, 20, 0.55),
-      rgba(8, 0, 20, 0.85)),
-    url("/images/pixel_realm_home.png");
+  background-image: linear-gradient(rgba(8, 0, 20, 0.55),rgba(8, 0, 20, 0.85)), url("/images/pixel_realm_home.png");
   background-size: 109%;
-
-  /* background-size: cover; */
   background-position: center;
   background-repeat: no-repeat;
   background-attachment: fixed;
-
   color: white;
   font-family: 'FreePixel', sans-serif;
   overflow-x: hidden;
   box-sizing: border-box;
 }
-
-/* ===== HEADER ===== */
 
 .home-header {
   width: 100%;
@@ -43,7 +34,6 @@
   position: sticky;
   top: 0;
   z-index: 100;
-
   background: rgba(13, 4, 30, 0.95);
   border-bottom: 1px solid rgba(160, 70, 255, 0.35);
   box-shadow: 0 4px 25px rgba(130, 30, 255, 0.12);
@@ -53,7 +43,6 @@
   font-size: 40px;
   font-weight: 800;
   font-family: 'Upheavtt', sans-serif;
-
   letter-spacing: 3px;
   color: #d8a4ff;
   text-shadow: 0 0 12px rgba(174, 80, 255, 0.7);
@@ -147,7 +136,6 @@
   border-radius: 50%;
 }
 
-/* Sort dropdown */
 .sort-wrapper {
   position: relative;
 }
@@ -178,8 +166,6 @@
   background: rgba(160, 70, 255, 0.15);
 }
 
-/* ===== MAIN ===== */
-
 .home-content {
   width: 100%;
   max-width: 1400px;
@@ -188,8 +174,6 @@
   box-sizing: border-box;
 }
 
-/* INTRO */
-
 .home-intro {
   min-height: 260px;
   display: flex;
@@ -197,17 +181,10 @@
   justify-content: center;
   padding: 45px;
   box-sizing: border-box;
-
-  background: linear-gradient(120deg,
-      rgba(65, 15, 110, 0.45),
-      rgba(15, 3, 35, 0.9));
-
+  background: linear-gradient(120deg, rgba(65, 15, 110, 0.45),rgba(15, 3, 35, 0.9));
   border: 1px solid rgba(173, 90, 255, 0.4);
   border-radius: 18px;
-
-  box-shadow:
-    0 0 20px rgba(133, 40, 255, 0.12),
-    inset 0 0 25px rgba(133, 40, 255, 0.08);
+  box-shadow: 0 0 20px rgba(133, 40, 255, 0.12), inset 0 0 25px rgba(133, 40, 255, 0.08);
 }
 
 .home-intro h1 {
@@ -223,8 +200,6 @@
   line-height: 1.7;
   margin: 0;
 }
-
-/* GAME LIBRARY */
 
 .game-library {
   margin-top: 65px;
@@ -244,8 +219,6 @@
   width: 100%;
 }
 
-/* LIBRARY HEADING */
-
 .library-heading {
   display: flex;
   align-items: center;
@@ -260,27 +233,20 @@
   letter-spacing: 1px;
 }
 
-/* FILTER BUTTON */
-
 .filter-btn {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-
   padding: 8px 12px;
-
   background: transparent;
   border: 1px solid rgba(68, 17, 105, 0.5);
   border-radius: 8px;
-
   color: #e1b5ff;
   font-family: "FreePixel", sans-serif;
   font-size: 20px;
-
   cursor: pointer;
   transition: 0.3s ease;
-
   appearance: none;
   outline: none;
 }
@@ -305,15 +271,12 @@
   right: 0;
   margin-top: 8px;
   z-index: 1000;
-
   width: 170px;
   padding: 10px;
-
   background-color: #14052b;
   color: #e1b5ff;
   border: 1px solid rgba(160, 70, 255, 0.7);
   border-radius: 8px;
-
   font-family: "FreePixel", sans-serif;
   font-size: 14px;
   cursor: pointer;
@@ -327,8 +290,6 @@
   background: #14052b;
   color: white;
 }
-
-/* GAME CARDS */
 
 .game-card {
   background: rgba(255, 255, 255, 0.04);
@@ -417,8 +378,6 @@
   margin-top: 30px;
 }
 
-/* ===== FOOTER ===== */
-
 .home-footer {
   margin-top: 60px;
   padding: 35px 7%;
@@ -458,7 +417,7 @@
   color: #8f7fa8;
 }
 
-/* ===== RESPONSIVE ===== */
+/*  RESPONSIVE  */
 
 @media (max-width: 1000px) {
   .game-grid {

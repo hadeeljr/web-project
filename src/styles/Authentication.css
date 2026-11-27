@@ -45,16 +45,12 @@
   margin: 0 0 30px;
 }
 
-/* FORM */
-
 .login-form {
   width: 100%;
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
-
-/* INPUT GROUPS */
 
 .input-group {
   width: 100%;
@@ -124,8 +120,6 @@
 }
 
 .password-toggle img {
-  
-  
   width: 24px;
   height: 24px;
   padding: 0px;
@@ -153,15 +147,11 @@
   padding: 16px 15px;
 }
 
-
-
 .login-button:hover {
   background: #ff6cc4;
   box-shadow: 0 0 22px rgba(133, 104, 184, 0.8);
   transform: translateY(-2px);
 }
-
-/* REGISTER LINK */
 
 .register-prompt {
   margin-top: 30px;
@@ -182,8 +172,6 @@
   color: #f788ca;
   text-shadow: 0 0 10px #7e5bc0;
 }
-
-/* BACK TO MAIN MENU */
 
 .back-link {
   margin-top: 20px;

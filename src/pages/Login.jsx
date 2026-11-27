@@ -7,7 +7,7 @@ function Login() {
   const [showPassword, setShowPassword] = useState(false);
   const handleSubmit = (event) => {
     event.preventDefault();
-    // Login functionality will be added later.
+   
   };
 
   return (

@@ -17,8 +17,8 @@ function About() {
         <section className="about-box">
           <h2>What is Pixel Realm?</h2>
           <p>
-            Pixel Realm is a website dedicated to pixel art games. Browse the
-            collection, search for your favorite titles, and filter games by
+            Pixel Realm is a game library website dedicated to 2D games incuding pixel art games . Browse the
+            collection, search for your favorite games , and filter games by
             category.
           </p>
         </section>
@@ -26,10 +26,11 @@ function About() {
         <section className="about-box">
           <h2>What you can do</h2>
           <ul>
-            <li>Explore a library of pixel art games</li>
-            <li>Search games by name</li>
-            <li>Filter games by category</li>
-            <li>Create an account and sign in</li>
+            <li>Explore a realm filled with 2D games.</li>
+            <li>Create an account in the realm and sign in.</li>
+            <li>Search games by name and add them to your favorites.</li>
+            <li>Sort games pased on relese dates or names and ratings.</li>
+            <li>Filter games by genre (Adventure , Roguelike , RPG ,...).</li>
           </ul>
         </section>
 

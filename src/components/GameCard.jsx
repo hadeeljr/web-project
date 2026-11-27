@@ -7,20 +7,8 @@ function GameCard({ game, favorites, toggleFavorite }) {
         <img src={game.image} alt={game.title} />
 
         <button
-          className="fav-btn"
-          aria-label={
-            isFavorite ? "Remove from favorites" : "Add to favorites"
-          }
-          onClick={() => toggleFavorite(game.id)}
-        >
-          <img
-            src={
-              isFavorite
-                ? "/images/heart-active.png"
-                : "/images/heart.png"
-            }
-            alt=""
-          />
+          className="fav-btn" aria-label={isFavorite ? "Remove from favorites" : "Add to favorites"} onClick={() => toggleFavorite(game.id)} >
+          <img src={isFavorite ? "/images/heart-active.png": "/images/heart.png"} alt="" />
         </button>
       </div>
 
@@ -32,11 +20,7 @@ function GameCard({ game, favorites, toggleFavorite }) {
         </p>
 
         <p className="game-rating">
-          <img
-            src="/images/star.png"
-            alt=""
-            className="star-icon"
-          />
+          <img src="/images/star.png" alt="" className="star-icon"/>
           {game.rating}
         </p>
       </div>

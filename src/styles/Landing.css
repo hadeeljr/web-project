@@ -29,14 +29,12 @@
   top: 48%;
   left: 50%;
   transform: translate(-50%, -50%);
-
   width: 75%;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 20px;
 }
-
 
 .menu-options {
   display: flex;

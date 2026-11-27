@@ -4,12 +4,7 @@ function GameList({ games, favorites, toggleFavorite }) {
   return (
     <div className="game-grid">
       {games.map((game) => (
-        <GameCard
-          key={game.id}
-          game={game}
-          favorites={favorites}
-          toggleFavorite={toggleFavorite}
-        />
+        <GameCard key={game.id} game={game}  favorites={favorites}  toggleFavorite={toggleFavorite} />
       ))}
     </div>
   );

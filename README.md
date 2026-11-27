@@ -1,16 +1,20 @@
-# React + Vite
+##PIXEL REALM
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Pixel Realm is a website that showcases a library of 2D games and provides various functionalities.
 
-Currently, two official plugins are available:
+##Supported Functionalities:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+-Sign in / Register
 
-## React Compiler
+-Filtering and sorting games
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+-Adding games to favorites
 
-## Expanding the ESLint configuration
+##Run Instructions
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+When the website starts, you will automatically be directed to the landing page, from which you can navigate to the four main pages: Sign In, Register, Home, and About.
+
+Through the Sign In page, you can navigate to the Registration page. Both pages allow users to create new accounts or log in to existing ones.
+
+The Home page displays the game library and includes a header with search and sorting functionalities, as well as navigation links to other pages. It also features a footer that allows users to navigate to the About page.
+

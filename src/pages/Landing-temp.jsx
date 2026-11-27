@@ -5,16 +5,12 @@ function Landing() {
     <main className="landing-page">
 
       <section className="main-menu">
-
-
         <nav className="menu-options">
           <Link to="/home">HOME</Link>
           <Link to="/login">LOGIN</Link>
           <Link to="/register">REGISTER</Link>
           <Link to="/about">ABOUT</Link>
         </nav>
-
-
       </section>
 
     </main>
