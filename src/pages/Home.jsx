@@ -7,7 +7,7 @@ import Header from "../components/Header";
 import Filter from "../components/Filter";
 
 function Home() {
-  const [games, setGames] = useState(GAMES);
+  const [games] = useState(GAMES);
   const [search, setSearch] = useState("");
   const [sortBy, setSortBy] = useState("default");
   const [showSortMenu, setShowSortMenu] = useState(false);
@@ -42,18 +42,8 @@ function Home() {
 
   return (
     <div className="home-page">
-      <Header
-        search={search}
-        setSearch={setSearch}
-        showSortMenu={showSortMenu}
-        setShowSortMenu={setShowSortMenu}
-        sortOptions={sortOptions}
-        sortBy={sortBy}
-        setSortBy={setSortBy}
-        showOnlyFavorites={showOnlyFavorites}
-        setShowOnlyFavorites={setShowOnlyFavorites}
-        favorites={favorites}
-      />
+      <Header search={search} setSearch={setSearch} showSortMenu={showSortMenu} setShowSortMenu={setShowSortMenu} sortOptions={sortOptions} 
+      sortBy={sortBy} setSortBy={setSortBy} showOnlyFavorites={showOnlyFavorites} setShowOnlyFavorites={setShowOnlyFavorites} favorites={favorites} />
 
        {/* Main  */}
       <main className="home-content">
@@ -65,31 +55,14 @@ function Home() {
         {/* Game library */}
         <section className="game-library">
           <div className="library-heading">
-
             <h2>{showOnlyFavorites ? "My Favorites" : "Explore Games"}</h2>
-            <Filter
-              games={games}
-              selectedGenre={selectedGenre}
-              setSelectedGenre={setSelectedGenre}
-            />
+            <Filter games={games} selectedGenre={selectedGenre} setSelectedGenre={setSelectedGenre} />
           </div>
-
-          <GameList
-            games={visibleGames}
-            favorites={favorites}
-            toggleFavorite={toggleFavorite}
-          />
-
-          {visibleGames.length === 0 && (
-            <p className="no-results">No games found.</p>
-          )}
-
+          <GameList games={visibleGames} favorites={favorites} toggleFavorite={toggleFavorite} />
+          {visibleGames.length === 0 && ( <p className="no-results">No games found.</p>)}
         </section>
-
       </main>
       <Footer />
-
-
     </div>
   );
 }
