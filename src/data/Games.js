@@ -7,7 +7,7 @@ const GAMES = [
   { id: 6, title: "SANABI 산나비 ", genre: [" Action", " Platformer", " Adventure", " Pixel-Graphics"], year: 2023, rating: 8.4, image: "/images/games/산나비-SANABI.jpg" },
   { id: 7, title: "Skul :The Hero Slayer", genre: [" Action", " Platformer", " Roguelike", " Pixel-Graphics"], year: 2021, rating: 8.2, image: "/images/games/Skul.jpg" },
   { id: 8, title: "Animal well", genre: [" Puzzle", " Metroidvania", " Platformer", " Pixel-Graphics"], year: 2024, rating: 8.0, image: "/images/games/ANIMAL-WELL.jpg" },
-  { id: 9, title: "One Shot", genre: [" Adventure", " Puzzle", " RPG", " Pixel-Graphics"], year: 2016, rating: 8.0, image: "/images/games/One-Shot.jpg" },
+  { id: 9, title: "One Shot", genre: [" Adventure", " Puzzle", " RPG", " Pixel-Graphics"], year: 2016, rating: 8.0, image: "/images/games/one-shot.jpg" },
   { id: 10, title: "Hollow Knight", genre: [" Adventure", " Metroidvania", " Action", " Platformer"], year: 2017, rating: 9.7, image: "/images/games/HOLLOW-KNIGHT.jpg" },
 ];
 
