@@ -26,4 +26,48 @@ router.get("/", authMiddleware, async (req, res) => {
   }
 });
 
+
+// Create a new game
+router.post("/", authMiddleware, async (req, res) => {
+  try {
+    const { title, genre, year, rating, image } = req.body;
+
+    // Check required fields
+    if (
+      !title ||
+      !genre ||
+      !year ||
+      rating === undefined ||
+      rating === null
+    ) {
+      return res.status(400).json({
+        message: "Please provide all required fields.",
+      });
+    }
+
+    // Create new game
+    const game = await Game.create({
+      title,
+      genre,
+      year,
+      rating,
+      image,
+      owner: req.session.userId,
+    });
+
+    res.status(201).json({
+      message: "Game created successfully!",
+      game,
+    });
+
+  } catch (error) {
+    console.error("Create game error:", error);
+
+    res.status(500).json({
+      message: "Server error while creating game.",
+    });
+  }
+});
+
+
 module.exports = router;
