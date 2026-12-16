@@ -8,6 +8,7 @@ const authRoutes = require("./routes/authRoutes");
 const session = require("express-session");
 const { MongoStore } = require("connect-mongo");
 const app = express();
+const authMiddleware = require("./middleware/authMiddleware");
 
 // Middleware
 app.use(cors());
@@ -38,6 +39,14 @@ app.use("/api/auth", authRoutes);
 // Test route
 app.get("/", (req, res) => {
   res.send("Pixel Realm API is running!");
+});
+
+// Temporary protected route
+app.get("/api/protected", authMiddleware, (req, res) => {
+  res.status(200).json({
+    message: "You are authenticated!",
+    userId: req.session.userId,
+  });
 });
 
 // Start server
