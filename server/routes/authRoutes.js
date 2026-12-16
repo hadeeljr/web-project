@@ -1,7 +1,7 @@
 const express = require("express");
 const bcrypt = require("bcryptjs");
 const User = require("../models/User");
-
+const authMiddleware = require("../middleware/authMiddleware");
 const router = express.Router();
 
 // Register a new user
@@ -126,6 +126,35 @@ router.post("/logout", (req, res) => {
       message: "Logout successful!",
     });
   });
+});
+
+// Get the currently logged-in user
+router.get("/me", authMiddleware, async (req, res) => {
+  try {
+    const user = await User.findById(req.session.userId)
+      .select("-password");
+
+    if (!user) {
+      return res.status(404).json({
+        message: "User not found.",
+      });
+    }
+
+    res.status(200).json({
+      user: {
+        id: user._id,
+        username: user.username,
+        email: user.email,
+      },
+    });
+
+  } catch (error) {
+    console.error("Get user error:", error);
+
+    res.status(500).json({
+      message: "Server error.",
+    });
+  }
 });
 
 module.exports = router;

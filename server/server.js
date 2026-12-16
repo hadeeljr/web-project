@@ -9,6 +9,7 @@ const session = require("express-session");
 const { MongoStore } = require("connect-mongo");
 const app = express();
 const authMiddleware = require("./middleware/authMiddleware");
+const gameRoutes = require("./routes/gameRoutes");
 
 // Middleware
 app.use(cors());
@@ -35,6 +36,7 @@ app.use(
   })
 );
 app.use("/api/auth", authRoutes);
+app.use("/api/games", gameRoutes);
 
 // Test route
 app.get("/", (req, res) => {
