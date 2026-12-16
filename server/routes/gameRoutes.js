@@ -1,13 +1,46 @@
-
+const mongoose = require("mongoose");
 const express = require("express");
 const Game = require("../models/Game");
 const authMiddleware = require("../middleware/authMiddleware");
-
 const router = express.Router();
 
+// Validate game data
+const validateGame = (data) => {
+  const { title, genre, year, rating, image } = data;
+
+  // Check required fields
+  if (
+    typeof title !== "string" ||
+    !title.trim() ||
+    !Array.isArray(genre) ||
+    genre.length === 0 ||
+    !genre.every((item) => typeof item === "string" && item.trim()) ||
+    year === undefined ||
+    rating === undefined
+  ) {
+    return "Please provide valid title, genre, year, and rating.";
+  }
+
+  // Check year
+  if (!Number.isInteger(year) || year < 1970 || year > new Date().getFullYear()) {
+    return "Please provide a valid release year.";
+  }
+
+  // Check rating
+  if (typeof rating !== "number" || rating < 0 || rating > 10) {
+    return "Rating must be a number between 0 and 10.";
+  }
+
+  // Check image if provided
+  if (image !== undefined && typeof image !== "string") {
+    return "Image must be a string.";
+  }
+
+  return null;
+};
+
 // Get all games
-router.get("/", authMiddleware, async (req, res) => {
-  try {
+router.get("/", async (req, res) => {  try {
     const games = await Game.find()
       .populate("owner", "username")
       .sort({ createdAt: -1 });
@@ -33,17 +66,13 @@ router.post("/", authMiddleware, async (req, res) => {
     const { title, genre, year, rating, image } = req.body;
 
     // Check required fields
-    if (
-      !title ||
-      !genre ||
-      !year ||
-      rating === undefined ||
-      rating === null
-    ) {
-      return res.status(400).json({
-        message: "Please provide all required fields.",
-      });
-    }
+  const validationError = validateGame(req.body);
+
+if (validationError) {
+  return res.status(400).json({
+    message: validationError,
+  });
+}
 
     // Create new game
     const game = await Game.create({
@@ -75,6 +104,11 @@ router.put("/:id", authMiddleware, async (req, res) => {
   try {
     const { title, genre, year, rating, image } = req.body;
 
+    if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+  return res.status(400).json({
+    message: "Invalid game ID.",
+  });
+}
     // Find the game
     const game = await Game.findById(req.params.id);
 
@@ -84,21 +118,36 @@ router.put("/:id", authMiddleware, async (req, res) => {
       });
     }
 
-    // Check ownership
-    if (game.owner.toString() !== req.session.userId.toString()) {
-      return res.status(403).json({
-        message: "You are not allowed to update this game.",
-      });
-    }
+   // Check ownership
+if (game.owner.toString() !== req.session.userId.toString()) {
+  return res.status(403).json({
+    message: "You are not allowed to update this game.",
+  });
+}
 
-    // Update fields
-    if (title !== undefined) game.title = title;
-    if (genre !== undefined) game.genre = genre;
-    if (year !== undefined) game.year = year;
-    if (rating !== undefined) game.rating = rating;
-    if (image !== undefined) game.image = image;
+// Validate the updated game data
+const validationError = validateGame({
+  title: title !== undefined ? title : game.title,
+  genre: genre !== undefined ? genre : game.genre,
+  year: year !== undefined ? year : game.year,
+  rating: rating !== undefined ? rating : game.rating,
+  image: image !== undefined ? image : game.image,
+});
 
-    await game.save();
+if (validationError) {
+  return res.status(400).json({
+    message: validationError,
+  });
+}
+
+// Update fields
+if (title !== undefined) game.title = title;
+if (genre !== undefined) game.genre = genre;
+if (year !== undefined) game.year = year;
+if (rating !== undefined) game.rating = rating;
+if (image !== undefined) game.image = image;
+
+await game.save();
 
     res.status(200).json({
       message: "Game updated successfully!",
@@ -106,12 +155,18 @@ router.put("/:id", authMiddleware, async (req, res) => {
     });
 
   } catch (error) {
-    console.error("Update game error:", error);
+  console.error("Update game error:", error);
 
-    res.status(500).json({
-      message: "Server error while updating game.",
+  if (error.name === "ValidationError") {
+    return res.status(400).json({
+      message: error.message,
     });
   }
+
+  res.status(500).json({
+    message: "Server error while updating game.",
+  });
+}
 });
 
 
