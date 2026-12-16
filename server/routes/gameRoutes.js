@@ -70,4 +70,101 @@ router.post("/", authMiddleware, async (req, res) => {
 });
 
 
+ // Update an existing game
+router.put("/:id", authMiddleware, async (req, res) => {
+  try {
+    const { title, genre, year, rating, image } = req.body;
+
+    // Find the game
+    const game = await Game.findById(req.params.id);
+
+    if (!game) {
+      return res.status(404).json({
+        message: "Game not found.",
+      });
+    }
+
+    // Check ownership
+    if (game.owner.toString() !== req.session.userId.toString()) {
+      return res.status(403).json({
+        message: "You are not allowed to update this game.",
+      });
+    }
+
+    // Update fields
+    if (title !== undefined) game.title = title;
+    if (genre !== undefined) game.genre = genre;
+    if (year !== undefined) game.year = year;
+    if (rating !== undefined) game.rating = rating;
+    if (image !== undefined) game.image = image;
+
+    await game.save();
+
+    res.status(200).json({
+      message: "Game updated successfully!",
+      game,
+    });
+
+  } catch (error) {
+    console.error("Update game error:", error);
+
+    res.status(500).json({
+      message: "Server error while updating game.",
+    });
+  }
+});
+
+
+ // Delete a game
+router.delete("/:id", authMiddleware, async (req, res) => {
+  try {
+    const game = await Game.findById(req.params.id);
+
+    if (!game) {
+      return res.status(404).json({
+        message: "Game not found.",
+      });
+    }
+
+    // Check ownership
+    if (game.owner.toString() !== req.session.userId.toString()) {
+      return res.status(403).json({
+        message: "You are not allowed to delete this game.",
+      });
+    }
+
+    await game.deleteOne();
+
+    res.status(200).json({
+      message: "Game deleted successfully!",
+    });
+
+  } catch (error) {
+    console.error("Delete game error:", error);
+
+    res.status(500).json({
+      message: "Server error while deleting game.",
+    });
+  }
+});
+
+// Get one game by ID
+router.get("/:id", async (req, res) => {
+  try {
+    const game = await Game.findById(req.params.id);
+
+    if (!game) {
+      return res.status(404).json({
+        message: "Game not found.",
+      });
+    }
+
+    res.status(200).json(game);
+  } catch (error) {
+    res.status(500).json({
+      message: "Server error.",
+    });
+  }
+});
+
 module.exports = router;
