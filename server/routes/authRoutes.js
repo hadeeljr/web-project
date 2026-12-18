@@ -54,23 +54,23 @@ router.post("/register", async (req, res) => {
 // Login an existing user
 router.post("/login", async (req, res) => {
   try {
-    const { email, password } = req.body;
+    const { username, password } = req.body;
 
     // Check required fields
-    if (!email || !password) {
-      return res.status(400).json({
-        message: "Please provide email and password.",
-      });
-    }
+   if (!username || !password) {
+  return res.status(400).json({
+    message: "Please provide username and password.",
+  });
+}
 
     // Find user by email
     const user = await User.findOne({
-      email: email.toLowerCase(),
-    });
+  username: username.trim(),
+});
 
     if (!user) {
       return res.status(401).json({
-        message: "Invalid email or password.",
+        message: "Invalid username or password.",
       });
     }
 
@@ -79,7 +79,7 @@ router.post("/login", async (req, res) => {
 
     if (!isPasswordCorrect) {
       return res.status(401).json({
-        message: "Invalid email or password.",
+        message: "Invalid username or password.",
       });
     }
 

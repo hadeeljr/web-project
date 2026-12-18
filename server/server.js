@@ -12,7 +12,10 @@ const authMiddleware = require("./middleware/authMiddleware");
 const gameRoutes = require("./routes/gameRoutes");
 
 // Middleware
-app.use(cors());
+app.use(cors({
+  origin: "http://localhost:5173",
+  credentials: true,
+}));
 app.use(express.json());
 
 // Session configuration

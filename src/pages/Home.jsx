@@ -1,13 +1,16 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import "../styles/Home.css";
-import GAMES from "../data/Games";
+//import GAMES from "../data/Games";
 import GameList from "../components/GameList";
 import Footer from "../components/Footer";
 import Header from "../components/Header";
 import Filter from "../components/Filter";
 
 function Home() {
-  const [games] = useState(GAMES);
+  //const [games] = useState(GAMES);
+  const [games, setGames] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
   const [search, setSearch] = useState("");
   const [sortBy, setSortBy] = useState("default");
   const [showSortMenu, setShowSortMenu] = useState(false);
@@ -17,14 +20,20 @@ function Home() {
 
   const toggleFavorite = (id) => {
     setFavorites((prev) =>
-      prev.includes(id) ? prev.filter((f) => f !== id) : [...prev, id]
+      prev.includes(id) ? prev.filter((f) => f !== id) : [...prev, id],
     );
   };
 
   // sort
   const visibleGames = games
     .filter((g) => g.title.toLowerCase().includes(search.toLowerCase()))
-   .filter((g) => selectedGenre === "all" || (Array.isArray(g.genre) ? g.genre.includes(selectedGenre) : g.genre === selectedGenre))
+    .filter(
+      (g) =>
+        selectedGenre === "all" ||
+        (Array.isArray(g.genre)
+          ? g.genre.includes(selectedGenre)
+          : g.genre === selectedGenre),
+    )
     .filter((g) => (showOnlyFavorites ? favorites.includes(g.id) : true))
     .sort((a, b) => {
       if (sortBy === "name") return a.title.localeCompare(b.title);
@@ -40,12 +49,51 @@ function Home() {
     { value: "year", label: "Newest" },
   ];
 
+  useEffect(() => {
+    const fetchGames = async () => {
+      try {
+        const response = await fetch("http://localhost:5000/api/games", {
+          credentials: "include",
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.message || "Failed to fetch games.");
+        }
+
+        setGames(
+          data.games.map((game) => ({
+            ...game,
+            id: game._id,
+          })),
+        );
+      } catch (err) {
+        setError(err.message);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchGames();
+  }, []);
+
   return (
     <div className="home-page">
-      <Header search={search} setSearch={setSearch} showSortMenu={showSortMenu} setShowSortMenu={setShowSortMenu} sortOptions={sortOptions} 
-      sortBy={sortBy} setSortBy={setSortBy} showOnlyFavorites={showOnlyFavorites} setShowOnlyFavorites={setShowOnlyFavorites} favorites={favorites} />
+      <Header
+        search={search}
+        setSearch={setSearch}
+        showSortMenu={showSortMenu}
+        setShowSortMenu={setShowSortMenu}
+        sortOptions={sortOptions}
+        sortBy={sortBy}
+        setSortBy={setSortBy}
+        showOnlyFavorites={showOnlyFavorites}
+        setShowOnlyFavorites={setShowOnlyFavorites}
+        favorites={favorites}
+      />
 
-       {/* Main  */}
+      {/* Main  */}
       <main className="home-content">
         <section className="home-intro">
           <h1>Explore the Realm</h1>
@@ -56,10 +104,29 @@ function Home() {
         <section className="game-library">
           <div className="library-heading">
             <h2>{showOnlyFavorites ? "My Favorites" : "Explore Games"}</h2>
-            <Filter games={games} selectedGenre={selectedGenre} setSelectedGenre={setSelectedGenre} />
+            <Filter
+              games={games}
+              selectedGenre={selectedGenre}
+              setSelectedGenre={setSelectedGenre}
+            />
           </div>
-          <GameList games={visibleGames} favorites={favorites} toggleFavorite={toggleFavorite} />
-          {visibleGames.length === 0 && ( <p className="no-results">No games found.</p>)}
+          {loading ? (
+            <p>Loading games...</p>
+          ) : error ? (
+            <p className="no-results">{error}</p>
+          ) : (
+            <>
+              <GameList
+                games={visibleGames}
+                favorites={favorites}
+                toggleFavorite={toggleFavorite}
+              />
+
+              {visibleGames.length === 0 && (
+                <p className="no-results">No games found.</p>
+              )}
+            </>
+          )}
         </section>
       </main>
       <Footer />
