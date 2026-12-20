@@ -6,6 +6,7 @@ import Footer from "../components/Footer";
 import Header from "../components/Header";
 import Filter from "../components/Filter";
 import AddGame from "../components/AddGame";
+import EditGame from "../components/EditGame";
 
 function Home() {
   //const [games] = useState(GAMES);
@@ -20,6 +21,7 @@ function Home() {
   const [selectedGenre, setSelectedGenre] = useState("all");
   const [refreshGames, setRefreshGames] = useState(0);
   const [showAddGame, setShowAddGame] = useState(false);
+  const [editingGame, setEditingGame] = useState(null);
 
   const toggleFavorite = (id) => {
     setFavorites((prev) =>
@@ -81,6 +83,35 @@ function Home() {
     fetchGames();
   }, [refreshGames]);
 
+  const handleDelete = async (id) => {
+    const confirmed = window.confirm(
+      "Are you sure you want to delete this game?",
+    );
+
+    if (!confirmed) return;
+
+    try {
+      const response = await fetch(`http://localhost:5000/api/games/${id}`, {
+        method: "DELETE",
+        credentials: "include",
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || "Failed to delete game.");
+      }
+
+      setRefreshGames((prev) => prev + 1);
+    } catch (error) {
+      alert(error.message);
+    }
+  };
+
+  const handleEdit = (game) => {
+    setEditingGame(game);
+  };
+
   return (
     <div className="home-page">
       <Header
@@ -122,6 +153,16 @@ function Home() {
               </button>
             </div>
           </div>
+          {editingGame && (
+            <EditGame
+              game={editingGame}
+              onGameUpdated={() => {
+                setRefreshGames((prev) => prev + 1);
+                setEditingGame(null);
+              }}
+              onCancel={() => setEditingGame(null)}
+            />
+          )}
           {showAddGame && (
             <AddGame
               onGameAdded={() => {
@@ -139,6 +180,8 @@ function Home() {
                 games={visibleGames}
                 favorites={favorites}
                 toggleFavorite={toggleFavorite}
+                onEdit={handleEdit}
+                onDelete={handleDelete}
               />
 
               {visibleGames.length === 0 && (

@@ -239,9 +239,6 @@
   justify-content: center;
   gap: 8px;
   padding: 8px 12px;
-  background: transparent;
-  border: 1px solid rgba(68, 17, 105, 0.5);
-  border-radius: 8px;
   color: #e1b5ff;
   font-family: "FreePixel", sans-serif;
   font-size: 20px;
@@ -249,6 +246,10 @@
   transition: 0.3s ease;
   appearance: none;
   outline: none;
+  flex: 1;
+  background: rgba(30, 10, 50, 0.7);
+  border: 1px solid #b44aff;
+  border-radius: 8px;
 }
 
 .filter-btn img {
@@ -415,6 +416,31 @@
   margin: 0;
   font-size: 13px;
   color: #8f7fa8;
+}
+
+.game-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.game-actions button {
+  flex: 1;
+  padding: 8px;
+  background: rgba(30, 10, 50, 0.7);
+  border: 1px solid #b44aff;
+  border-radius: 8px;
+  color: #e1b5ff;
+  font-family: "FreePixel", sans-serif;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.game-actions button:hover {
+  background: rgba(120, 40, 180, 0.25);
+  box-shadow: 0 0 12px rgba(180, 74, 255, 0.4);
+  color: white;
 }
 
 /*  RESPONSIVE  */
