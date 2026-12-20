@@ -5,6 +5,7 @@ import GameList from "../components/GameList";
 import Footer from "../components/Footer";
 import Header from "../components/Header";
 import Filter from "../components/Filter";
+import AddGame from "../components/AddGame";
 
 function Home() {
   //const [games] = useState(GAMES);
@@ -17,6 +18,8 @@ function Home() {
   const [favorites, setFavorites] = useState([]); // array of game ids
   const [showOnlyFavorites, setShowOnlyFavorites] = useState(false);
   const [selectedGenre, setSelectedGenre] = useState("all");
+  const [refreshGames, setRefreshGames] = useState(0);
+  const [showAddGame, setShowAddGame] = useState(false);
 
   const toggleFavorite = (id) => {
     setFavorites((prev) =>
@@ -76,7 +79,7 @@ function Home() {
     };
 
     fetchGames();
-  }, []);
+  }, [refreshGames]);
 
   return (
     <div className="home-page">
@@ -104,12 +107,29 @@ function Home() {
         <section className="game-library">
           <div className="library-heading">
             <h2>{showOnlyFavorites ? "My Favorites" : "Explore Games"}</h2>
-            <Filter
-              games={games}
-              selectedGenre={selectedGenre}
-              setSelectedGenre={setSelectedGenre}
-            />
+
+            <div className="library-actions">
+              <Filter
+                games={games}
+                selectedGenre={selectedGenre}
+                setSelectedGenre={setSelectedGenre}
+              />
+              <button
+                className="add-game-btn"
+                onClick={() => setShowAddGame(!showAddGame)}
+              >
+                {showAddGame ? "Cancel" : "+ Add Game"}
+              </button>
+            </div>
           </div>
+          {showAddGame && (
+            <AddGame
+              onGameAdded={() => {
+                setRefreshGames((prev) => prev + 1);
+                setShowAddGame(false);
+              }}
+            />
+          )}
           {loading ? (
             <p>Loading games...</p>
           ) : error ? (
