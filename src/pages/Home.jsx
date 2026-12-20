@@ -126,7 +126,6 @@ function Home() {
             <AddGame
               onGameAdded={() => {
                 setRefreshGames((prev) => prev + 1);
-                setShowAddGame(false);
               }}
             />
           )}

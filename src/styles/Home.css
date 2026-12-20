@@ -11,7 +11,7 @@
 .home-page {
   min-height: 100vh;
   width: 100%;
-  background-image: linear-gradient(rgba(8, 0, 20, 0.55),rgba(8, 0, 20, 0.85)), url("/images/pixel_realm_home.png");
+  background-image: linear-gradient(rgba(8, 0, 20, 0.55), rgba(8, 0, 20, 0.85)), url("/images/pixel_realm_home.png");
   background-size: 109%;
   background-position: center;
   background-repeat: no-repeat;
@@ -181,7 +181,7 @@
   justify-content: center;
   padding: 45px;
   box-sizing: border-box;
-  background: linear-gradient(120deg, rgba(65, 15, 110, 0.45),rgba(15, 3, 35, 0.9));
+  background: linear-gradient(120deg, rgba(65, 15, 110, 0.45), rgba(15, 3, 35, 0.9));
   border: 1px solid rgba(173, 90, 255, 0.4);
   border-radius: 18px;
   box-shadow: 0 0 20px rgba(133, 40, 255, 0.12), inset 0 0 25px rgba(133, 40, 255, 0.08);
@@ -458,6 +458,128 @@
   .game-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 15px;
+  }
+}
+
+/* Add Game */
+
+.library-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.add-game-btn {
+  padding: 10px 18px;
+  background: rgba(30, 10, 50, 0.7);
+  border: 1px solid #b44aff;
+  border-radius: 8px;
+  color: #e1b5ff;
+  font-family: "FreePixel", sans-serif;
+  font-size: 17px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.add-game-btn:hover {
+  background: rgba(120, 40, 180, 0.25);
+  box-shadow: 0 0 12px rgba(180, 74, 255, 0.4);
+  color: white;
+}
+
+/* Add Game Form */
+
+.add-game-form {
+  max-width: 650px;
+  margin: 25px auto 40px;
+  padding: 30px;
+  background: rgba(20, 5, 43, 0.95);
+  border: 1px solid rgba(160, 70, 255, 0.5);
+  border-radius: 14px;
+  box-shadow: 0 0 20px rgba(133, 40, 255, 0.15);
+}
+
+.add-game-form h2 {
+  margin: 0 0 25px;
+  color: #e1b5ff;
+  font-family: "Upheavtt", sans-serif;
+  font-size: 27px;
+}
+
+.add-game-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.add-game-form input {
+  width: 100%;
+  padding: 13px 15px;
+  box-sizing: border-box;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(160, 70, 255, 0.35);
+  border-radius: 8px;
+  color: white;
+  font-family: "FreePixel", sans-serif;
+  font-size: 15px;
+  outline: none;
+}
+
+.add-game-form input:focus {
+  border-color: #c77aff;
+  box-shadow: 0 0 10px rgba(180, 74, 255, 0.25);
+}
+
+.add-game-form input::placeholder {
+  color: #9d89b5;
+}
+
+.add-game-form button {
+  padding: 12px;
+  background: #7529a8;
+  border: 1px solid #c77aff;
+  border-radius: 8px;
+  color: white;
+  font-family: "FreePixel", sans-serif;
+  font-size: 17px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.add-game-form button:hover {
+  background: #9138c9;
+  box-shadow: 0 0 15px rgba(180, 74, 255, 0.4);
+}
+
+.form-error {
+  color: #ff7777;
+  font-size: 15px;
+}
+
+.form-success {
+  color: #8ee6a1;
+  font-size: 15px;
+}
+
+.add-game-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 700px) {
+  .library-heading {
+    align-items: flex-start;
+    gap: 15px;
+    flex-direction: column;
+  }
+
+  .library-actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .add-game-form {
+    padding: 20px;
   }
 }
 

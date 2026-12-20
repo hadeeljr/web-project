@@ -1,5 +1,11 @@
-function GameCard({ game, favorites, toggleFavorite }) {
+import { useAuth } from "../context/useAuth";
+
+function GameCard({ game, favorites, toggleFavorite, onEdit, onDelete }) {
   const isFavorite = favorites.includes(game.id);
+  const { user } = useAuth();
+  const ownerId =
+    typeof game.owner === "object" ? game.owner?._id : game.owner;
+  const isOwner = user && ownerId === user.id;
 
   return (
     <article className="game-card">
@@ -22,13 +28,20 @@ function GameCard({ game, favorites, toggleFavorite }) {
         <h3>{game.title}</h3>
 
         <p className="game-meta">
-          {game.genre} • {game.year}
+          {Array.isArray(game.genre) ? game.genre.join(", ") : game.genre} • {game.year}
         </p>
 
         <p className="game-rating">
           <img src="/images/star.png" alt="" className="star-icon" />
           {game.rating}
         </p>
+        
+        {isOwner && (
+          <div className="game-actions">
+            <button onClick={() => onEdit(game)}>Edit</button>
+            <button onClick={() => onDelete(game.id)}>Delete</button>
+          </div>
+        )}
       </div>
     </article>
   );
