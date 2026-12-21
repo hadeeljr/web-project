@@ -1,5 +1,6 @@
 require("dotenv").config();
 
+const path = require("path");
 const express = require("express");
 const cors = require("cors");
 const connectDB = require("./config/db");
@@ -45,17 +46,18 @@ app.use(
 app.use("/api/auth", authRoutes);
 app.use("/api/games", gameRoutes);
 
-// Test route
-app.get("/", (req, res) => {
-  res.send("Pixel Realm API is running!");
-});
-
 // Temporary protected route
 app.get("/api/protected", authMiddleware, (req, res) => {
   res.status(200).json({
     message: "You are authenticated!",
     userId: req.session.userId,
   });
+});
+
+app.use(express.static(path.join(__dirname, "../dist")));
+
+app.get("/{*splat}", (req, res) => {
+  res.sendFile(path.join(__dirname, "../dist/index.html"));
 });
 
 // Start server

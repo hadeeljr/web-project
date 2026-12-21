@@ -8,7 +8,7 @@ import Filter from "../components/Filter";
 import AddGame from "../components/AddGame";
 import EditGame from "../components/EditGame";
 
-const API_URL = import.meta.env.VITE_API_URL;
+const API_URL = "" ;
 
 function Home() {
   //const [games] = useState(GAMES);

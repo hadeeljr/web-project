@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "../styles/Authentication.css";
 
-const API_URL = import.meta.env.VITE_API_URL;
+const API_URL = "";
 
 function Register() {
   const [showPassword, setShowPassword] = useState(false);
