@@ -1,6 +1,7 @@
 import {  useState, useEffect } from "react";
 import { AuthContext } from "./AuthContext";
 //const AuthContext = createContext();
+const API_URL = import.meta.env.VITE_API_URL;
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
@@ -9,7 +10,7 @@ export const AuthProvider = ({ children }) => {
   useEffect(() => {
   const checkAuth = async () => {
     try {
-      const response = await fetch("http://localhost:5000/api/auth/me", {
+      const response = await fetch(`${API_URL}/api/auth/me`, {
         credentials: "include",
       });
 
@@ -32,7 +33,7 @@ export const AuthProvider = ({ children }) => {
 }, []);
   
   const login = async (username, password) => {
-  const response = await fetch("http://localhost:5000/api/auth/login", {
+  const response = await fetch(`${API_URL}/api/auth/login`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -51,7 +52,7 @@ export const AuthProvider = ({ children }) => {
   return data.user;
 };
 const logout = async () => {
-  const response = await fetch("http://localhost:5000/api/auth/logout", {
+  const response = await fetch(`${API_URL}/api/auth/logout`, {
     method: "POST",
     credentials: "include",
   });

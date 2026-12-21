@@ -1,4 +1,5 @@
 import { useState } from "react";
+const API_URL = import.meta.env.VITE_API_URL;
 
 function AddGame({ onGameAdded }) {
   const [title, setTitle] = useState("");
@@ -18,7 +19,7 @@ function AddGame({ onGameAdded }) {
     setLoading(true);
 
     try {
-      const response = await fetch("http://localhost:5000/api/games", {
+      const response = await fetch(`${API_URL}/api/games`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -97,7 +98,7 @@ function AddGame({ onGameAdded }) {
 
         <input
           type="text"
-          placeholder="Image filename (e.g. dead-cells.jpg)"
+          placeholder="Image filename or image URL"
           value={image}
           onChange={(e) => setImage(e.target.value)}
         />

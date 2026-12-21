@@ -8,6 +8,8 @@ import Filter from "../components/Filter";
 import AddGame from "../components/AddGame";
 import EditGame from "../components/EditGame";
 
+const API_URL = import.meta.env.VITE_API_URL;
+
 function Home() {
   //const [games] = useState(GAMES);
   const [games, setGames] = useState([]);
@@ -57,7 +59,7 @@ function Home() {
   useEffect(() => {
     const fetchGames = async () => {
       try {
-        const response = await fetch("http://localhost:5000/api/games", {
+        const response = await fetch(`${API_URL}/api/games`, {
           credentials: "include",
         });
 
@@ -91,7 +93,7 @@ function Home() {
     if (!confirmed) return;
 
     try {
-      const response = await fetch(`http://localhost:5000/api/games/${id}`, {
+      const response = await fetch(`${API_URL}/api/games/${id}`, {
         method: "DELETE",
         credentials: "include",
       });
