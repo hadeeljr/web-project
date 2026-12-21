@@ -57,16 +57,16 @@ router.post("/login", async (req, res) => {
     const { username, password } = req.body;
 
     // Check required fields
-   if (!username || !password) {
-  return res.status(400).json({
-    message: "Please provide username and password.",
-  });
-}
+    if (!username || !password) {
+      return res.status(400).json({
+        message: "Please provide username and password.",
+      });
+    }
 
     // Find user by email
     const user = await User.findOne({
-  username: username.trim(),
-});
+      username: username.trim(),
+    });
 
     if (!user) {
       return res.status(401).json({
@@ -85,6 +85,13 @@ router.post("/login", async (req, res) => {
 
     // Create a session for the logged-in user
     req.session.userId = user._id;
+
+    await new Promise((resolve, reject) => {
+      req.session.save((error) => {
+        if (error) reject(error);
+        else resolve();
+      });
+    });
 
     // Login successful
     res.status(200).json({
@@ -106,7 +113,6 @@ router.post("/login", async (req, res) => {
 
 // Logout the current user
 router.post("/logout", (req, res) => {
-
   if (!req.session.userId) {
     return res.status(401).json({
       message: "You are not logged in.",
@@ -131,8 +137,7 @@ router.post("/logout", (req, res) => {
 // Get the currently logged-in user
 router.get("/me", authMiddleware, async (req, res) => {
   try {
-    const user = await User.findById(req.session.userId)
-      .select("-password");
+    const user = await User.findById(req.session.userId).select("-password");
 
     if (!user) {
       return res.status(404).json({
@@ -147,7 +152,6 @@ router.get("/me", authMiddleware, async (req, res) => {
         email: user.email,
       },
     });
-
   } catch (error) {
     console.error("Get user error:", error);
 
