@@ -27,6 +27,9 @@ function GameCard({ game, favorites, toggleFavorite, onEdit, onDelete }) {
 
       <div className="game-info">
         <h3>{game.title}</h3>
+        <p className="game-owner">
+          Added by: {game.owner?.username || "Unknown"}
+        </p>
 
         <p className="game-meta">
           {Array.isArray(game.genre) ? game.genre.join(", ") : game.genre} •{" "}
