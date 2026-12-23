@@ -1,6 +1,6 @@
 require("dotenv").config();
 
-const path = require("path");
+//const path = require("path");
 const express = require("express");
 const cors = require("cors");
 const connectDB = require("./config/db");
@@ -54,11 +54,12 @@ app.get("/api/protected", authMiddleware, (req, res) => {
   });
 });
 
+/*
 app.use(express.static(path.join(__dirname, "../dist")));
 
 app.get("/{*splat}", (req, res) => {
   res.sendFile(path.join(__dirname, "../dist/index.html"));
-});
+});*/
 
 // Start server
 const startServer = async () => {
