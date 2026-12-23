@@ -1,14 +1,16 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useAuth } from "../context/useAuth";
 import "../styles/Authentication.css";
 
-const API_URL = import.meta.env.VITE_API_URL || "";
+
 function Register() {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState("");
+  const { register } = useAuth();
   const handleSubmit = async (event) => {
     event.preventDefault();
 
@@ -17,6 +19,7 @@ function Register() {
     const email = form.email.value.trim();
     const password = form.password.value;
     const confirmPassword = form.confirmPassword.value;
+    
 
     if (password !== confirmPassword) {
       setError("PASSWORDS DO NOT MATCH");
@@ -28,19 +31,7 @@ function Register() {
     setLoading(true);
 
     try {
-      const response = await fetch(`${API_URL}/api/auth/register`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ username, email, password }),
-      });
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.message || "Registration failed.");
-      }
+     await register(username, email, password);
 
       setSuccess("ACCOUNT CREATED SUCCESSFULLY!");
       form.reset();

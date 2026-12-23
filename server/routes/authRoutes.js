@@ -38,9 +38,24 @@ router.post("/register", async (req, res) => {
     });
 
     // Return user information without password
+    // Create a session for the newly registered user
+    req.session.userId = user._id;
+
+    await new Promise((resolve, reject) => {
+      req.session.save((error) => {
+        if (error) reject(error);
+        else resolve();
+      });
+    });
+
+    // Return user information without password
     res.status(201).json({
       message: "Registration successful!",
-      user: { id: user._id, username: user.username, email: user.email },
+      user: {
+        id: user._id,
+        username: user.username,
+        email: user.email,
+      },
     });
   } catch (error) {
     console.error("Registration error:", error);
