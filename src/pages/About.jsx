@@ -1,9 +1,11 @@
 import { Link } from "react-router-dom";
+import Navbar from "../components/Navbar";
 import "../styles/About.css";
 
 function About() {
   return (
     <div className="about-page">
+      <Navbar />ٍ
 
       <video id="myVideo" className="about-video" autoPlay loop muted playsInline>
         <source src="/images/login-back.mp4" type="video/mp4" />

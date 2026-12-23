@@ -198,6 +198,50 @@
   text-shadow: 0 0 8px rgba(255, 108, 157, 0.5);
 }
 
+.floating-navbar {
+  position: absolute;
+  top: 20px;
+  right: 25px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.nav-circle {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #bd70ff;
+  border-radius: 50%;
+  background: rgba(15, 5, 30, 0.45);
+  box-shadow: 0 0 8px rgba(189, 112, 255, 0.35);
+  transition: 0.2s ease;
+  text-decoration: none;
+}
+
+.nav-circle img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+.nav-circle span {
+  color: #e880d1;
+  font-size: 20px;
+}
+
+.nav-circle:hover {
+  background: rgba(189, 112, 255, 0.25);
+  box-shadow: 0 0 14px rgba(189, 112, 255, 0.7);
+  transform: translateY(-2px);
+}
+
 /* RESPONSIVE DESIGN */
 
 @media (max-width: 480px) {

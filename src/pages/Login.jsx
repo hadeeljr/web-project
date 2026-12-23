@@ -1,6 +1,7 @@
 import "../styles/Authentication.css";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import Navbar from "../components/Navbar";
 import { useAuth } from "../context/useAuth";
 
 function Login() {
@@ -32,6 +33,7 @@ function Login() {
 
   return (
     <main className="login-page">
+      <Navbar />
       <video
         id="myVideo"
         className="login-background"

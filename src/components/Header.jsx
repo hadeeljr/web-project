@@ -22,9 +22,6 @@ function Header({ search, setSearch, showSortMenu, setShowSortMenu, sortOptions,
         <input type="text" placeholder="Search games..." value={search} onChange={(e) => setSearch(e.target.value)} />
       </div>
       <nav className="header-icons">
-        <a href="/" className="icon-btn" title="Home" aria-label="Home">
-          <img src="/images/home.png" alt="" />
-        </a>
 
         {/* Sort */}
         <div className="sort-wrapper">

@@ -4,7 +4,7 @@ function Footer() {
             <footer className="home-footer">
                 <h3>PIXEL REALM</h3>
                 <nav className="footer-links">
-                    <a href="/">Home</a>
+                    <a href="/">Landing</a>
                     <a href="/about">About</a>
                     <a href="/login">Login</a>
                     <a href="/register">Register</a>

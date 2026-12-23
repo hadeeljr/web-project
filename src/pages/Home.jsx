@@ -25,6 +25,13 @@ function Home() {
   const [showAddGame, setShowAddGame] = useState(false);
   const [editingGame, setEditingGame] = useState(null);
 
+  const clearFilters = () => {
+    setSearch("");
+    setSelectedGenre("all");
+    setShowOnlyFavorites(false);
+    setSortBy("default");
+  };
+
   const toggleFavorite = (id) => {
     setFavorites((prev) =>
       prev.includes(id) ? prev.filter((f) => f !== id) : [...prev, id],
@@ -46,7 +53,7 @@ function Home() {
       if (sortBy === "name") return a.title.localeCompare(b.title);
       if (sortBy === "rating") return b.rating - a.rating;
       if (sortBy === "year") return b.year - a.year;
-      return a.id - b.id;
+      return 0;
     });
 
   const sortOptions = [
@@ -153,6 +160,13 @@ function Home() {
               >
                 {showAddGame ? "Cancel" : "+ Add Game"}
               </button>
+              <button
+                type="button"
+                className="clear-filters-btn"
+                onClick={clearFilters}
+              >
+                Clear
+              </button>
             </div>
           </div>
           {editingGame && (
@@ -187,7 +201,27 @@ function Home() {
               />
 
               {visibleGames.length === 0 && (
-                <p className="no-results">No games found.</p>
+                <div className="empty-state">
+                  {games.length === 0 ? (
+                    <>
+                      <h3>Your library is empty</h3>
+                      <p>There are no games here yet. Add the first game to get started!</p>
+                    </>
+                  ) : showOnlyFavorites && favorites.length === 0 ? (
+                    <>
+                      <h3>No favorites yet</h3>
+                      <p>Save games using the heart icon and they will appear here.</p>
+                    </>
+                  ) : (
+                    <>
+                      <h3>No matching games</h3>
+                      <p>Try changing your search or filters to find more games.</p>
+                      <button type="button" onClick={clearFilters}>
+                        Clear Filters
+                      </button>
+                    </>
+                  )}
+                </div>
               )}
             </>
           )}
