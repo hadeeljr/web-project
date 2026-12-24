@@ -30,6 +30,8 @@ function About() {
           <ul>
             <li>Explore a realm filled with 2D games.</li>
             <li>Create an account in the realm and sign in.</li>
+            <li>After creating an account or logging in to an existing one, you can add any game you want. </li>
+            <li>After adding a game, you can edit or delete it as long as you're logged in to the same account that added it.</li>
             <li>Search games by name and add them to your favorites.</li>
             <li>Sort games pased on relese dates or names and ratings.</li>
             <li>Filter games by genre (Adventure , Roguelike , RPG ,...).</li>

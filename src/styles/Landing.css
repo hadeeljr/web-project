@@ -15,6 +15,7 @@
   width: 100%;
   background-image: url("/images/pixel-realm-background.gif");
   background-size: cover;
+  object-fit: cover;
   background-position: center;
   background-repeat: no-repeat;
   overflow: hidden;
@@ -58,4 +59,36 @@
   color: #00eaff;
   text-shadow: 0 0 12px #00eaff;
   transform: scale(1.1);
+}
+
+/* @media (max-width: 700px) {
+  .landing-page {
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+    min-height: 100svh;
+    min-width: 10svh;
+    width: 600px;
+        height: 500px;
+        margin: -7px 0 0 -100px;
+  }
+} */
+
+@media (max-width: 700px) {
+  .landing-page {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+    margin: 0;
+    background-size: 170% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  .main-menu {
+    left: 50%;
+    width: 75%;
+    top: 48%;
+  }
 }

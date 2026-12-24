@@ -174,16 +174,35 @@ Pixel Realm uses MongoDB Atlas with Mongoose.
 
 ## Deployment
 
-- **Frontend (Render Static Site):** Add the deployed frontend URL here.
+- **Frontend (Render Static Site):** [(https://pixel-realm-8g27.onrender.com)]
 - **Backend (Render Web Service):** https://pixel-realm-api-1k6x.onrender.com
 - **Database:** MongoDB Atlas.
 
 Update the frontend URL after the Static Site deployment is finalized.
 
 
-## Team contributions
+### IMPORTANT NOTE – Browser Cookies
 
-- **Team member 1:** hadeel jarrar — 2431380 — created the server.js and did all tests in postman.
-- **Team member 2:** shahrazad khanfar — 2431643 — create the routes folder and middelware.
-(we did all the project together from scratch on meetings.)
+## Pixel Realm uses session-based authentication. Third-party cookies must be enabled in your browser for login sessions to work correctly when accessing the deployed application.
+
+## If third-party cookies are blocked, you may experience login issues or be logged out after refreshing the page.
+
+
+### Team Contributions
+
+## Shared Contributions
+- Both team members collaborated throughout the project, working together from the initial setup to the final implementation.
+- Discussed the project structure, planned features, solved problems, and reviewed the implementation during team meetings.
+
+## Member 1 
+
+**shahrazad khanfar — 2431643**
+- Created and organized the routes folder.
+- Implemented the middleware required for authentication and route protection.
+
+## Member 2
+**hadeel jarrar — 2431380**
+- Created and configured the main server file (`server.js`).
+- Tested the backend API endpoints using Postman.
+- Verified server responses and API functionality.
 

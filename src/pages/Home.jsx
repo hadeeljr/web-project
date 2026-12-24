@@ -216,9 +216,6 @@ function Home() {
                     <>
                       <h3>No matching games</h3>
                       <p>Try changing your search or filters to find more games.</p>
-                      <button type="button" onClick={clearFilters}>
-                        Clear Filters
-                      </button>
                     </>
                   )}
                 </div>

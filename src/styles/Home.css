@@ -142,21 +142,26 @@
 
 .sort-menu {
   position: absolute;
-  top: 50px;
+  top: 100%;
   right: 0;
-  min-width: 150px;
-  margin: 0;
-  padding: 6px 0;
+  z-index: 1000;
+  width: 170px;
+  box-sizing: border-box;
+  margin: 8px 0 0;
+  padding: 10px 0;
   list-style: none;
   background: #14052b;
-  border: 1px solid rgba(160, 70, 255, 0.4);
-  border-radius: 10px;
+  color: #e1b5ff;
+  border: 1px solid rgba(160, 70, 255, 0.7);
+  border-radius: 8px;
+  font-family: "FreePixel", sans-serif;
+  font-size: 14px;
 }
 
 .sort-menu li {
-  padding: 10px 16px;
+  padding: 10px;
   font-size: 14px;
-  color: #d6c9e8;
+  color: white;
   cursor: pointer;
 }
 
@@ -165,7 +170,6 @@
   color: #d58aff;
   background: rgba(160, 70, 255, 0.15);
 }
-
 .home-content {
   width: 100%;
   max-width: 1400px;
@@ -666,5 +670,27 @@
 
   .game-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  /* Sort dropdown */
+  .sort-menu {
+      left: 0;
+    right: auto;
+    width: min(170px, calc(100vw - 40px));
+    max-width: calc(100vw - 40px);
+    box-sizing: border-box;
+    z-index: 2000;
+  }
+
+  /* Genre dropdown */
+  .genre-filter {
+    left: 0;
+    right: auto;
+    width: min(170px, calc(100vw - 40px));
+    max-width: calc(100vw - 40px);
+    box-sizing: border-box;
+    z-index: 2000;
   }
 }
