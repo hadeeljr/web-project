@@ -1,7 +1,7 @@
 import { useState } from "react";
 const API_URL = import.meta.env.VITE_API_URL || "";
 
-function AddGame({ onGameAdded }) {
+function AddGame({ onGameAdded , onClose }) {
   const [title, setTitle] = useState("");
   const [genre, setGenre] = useState("");
   const [year, setYear] = useState("");
@@ -49,6 +49,7 @@ function AddGame({ onGameAdded }) {
       setImage("");
 
       onGameAdded();
+      onClose();
     } catch (err) {
       setError(err.message);
     } finally {

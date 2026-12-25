@@ -32,10 +32,32 @@ function Home() {
     setSortBy("default");
   };
 
-  const toggleFavorite = (id) => {
-    setFavorites((prev) =>
-      prev.includes(id) ? prev.filter((f) => f !== id) : [...prev, id],
-    );
+  const toggleFavorite = async (id) => {
+    const updatedFavorites = favorites.includes(id)
+      ? favorites.filter((f) => f !== id)
+      : [...favorites, id];
+
+    setFavorites(updatedFavorites);
+
+    try {
+      const response = await fetch(`${API_URL}/api/games/favorites`, {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        credentials: "include",
+        body: JSON.stringify({ favorites: updatedFavorites }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || "Failed to update favorites.");
+      }
+    } catch (error) {
+      setFavorites(favorites);
+      alert(error.message);
+    }
   };
 
   // sort
@@ -92,7 +114,29 @@ function Home() {
     fetchGames();
   }, [refreshGames]);
 
-  const handleDelete = async (id) => {
+  useEffect(() => {
+    const fetchFavorites = async () => {
+      try {
+        const response = await fetch(`${API_URL}/api/games/favorites`, {
+          credentials: "include",
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.message || "Failed to fetch favorites.");
+        }
+
+        setFavorites(data.favorites);
+      } catch (error) {
+        console.error("Fetch favorites error:", error);
+      }
+    };
+
+    fetchFavorites();
+  }, []);
+
+  const handleDelete = async (idToDelete) => {
     const confirmed = window.confirm(
       "Are you sure you want to delete this game?",
     );
@@ -100,7 +144,7 @@ function Home() {
     if (!confirmed) return;
 
     try {
-      const response = await fetch(`${API_URL}/api/games/${id}`, {
+      const response = await fetch(`${API_URL}/api/games/${idToDelete}`, {
         method: "DELETE",
         credentials: "include",
       });
@@ -111,6 +155,7 @@ function Home() {
         throw new Error(data.message || "Failed to delete game.");
       }
 
+      setFavorites((prev) => prev.filter((id) => id !== idToDelete));
       setRefreshGames((prev) => prev + 1);
     } catch (error) {
       alert(error.message);
@@ -184,6 +229,7 @@ function Home() {
               onGameAdded={() => {
                 setRefreshGames((prev) => prev + 1);
               }}
+              onClose={() => setShowAddGame(false)}
             />
           )}
           {loading ? (
